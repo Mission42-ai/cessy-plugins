@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cessy Review"
+  short_description: "Independent second check of one Cessy change"
+  default_prompt: "Use $review to review the change waiting for review in this project."
+policy:
+  allow_implicit_invocation: true

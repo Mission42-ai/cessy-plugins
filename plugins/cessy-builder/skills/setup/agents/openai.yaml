@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cessy Setup"
+  short_description: "Set up this folder as a Cessy project"
+  default_prompt: "Use $setup to set up this folder as my Cessy project."
+policy:
+  allow_implicit_invocation: true

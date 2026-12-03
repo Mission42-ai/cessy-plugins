@@ -1,0 +1,71 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Python 3.9 is the lowest version the plugin promises (macOS Command
+    # Line Tools ship it); the image is pinned so that version stays available.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.x"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unit tests of the checks
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Unit tests of the wiki validator
+        run: python -m unittest discover -s plugins/cessy-builder/skills/wiki/scripts -p 'test_*.py'
+
+      # The denylist of customer and person names lives only in the
+      # repository secret CESSY_PLUGINS_DENYLIST (one term per line). Pull
+      # requests from forks get no secrets; they run the built-in patterns
+      # only, and the push to main runs the full scan.
+      - name: Write the denylist
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          DENYLIST: ${{ secrets.CESSY_PLUGINS_DENYLIST }}
+        run: |
+          if [ -z "$DENYLIST" ]; then
+            echo "::error::The repository secret CESSY_PLUGINS_DENYLIST is not set; the denylist scan fails closed until it is."
+          fi
+          printf '%s\n' "$DENYLIST" > "$RUNNER_TEMP/denylist.txt"
+          echo "CESSY_PLUGINS_DENYLIST=$RUNNER_TEMP/denylist.txt" >> "$GITHUB_ENV"
+          echo "REQUIRE_DENYLIST=--require-denylist" >> "$GITHUB_ENV"
+
+      - name: Repository checks
+        run: python scripts/check.py --quiet $REQUIRE_DENYLIST
+
+  plugin-format:
+    # Guards the marketplace and plugin manifest format with Claude Code's
+    # own validator, using a throwaway configuration folder.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate marketplace and plugin
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude-config"
+          mkdir -p "$CLAUDE_CONFIG_DIR"
+          claude plugin validate . --strict
+          claude plugin validate plugins/cessy-builder --strict

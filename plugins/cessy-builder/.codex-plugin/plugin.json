@@ -1,0 +1,25 @@
+{
+  "name": "cessy-builder",
+  "version": "0.1.0",
+  "description": "Plan, deliver, review and learn when building Cessy apps with an agent.",
+  "author": { "name": "Mission42", "url": "https://github.com/Mission42-ai" },
+  "homepage": "https://github.com/Mission42-ai/cessy-plugins#readme",
+  "repository": "https://github.com/Mission42-ai/cessy-plugins",
+  "license": "MIT",
+  "keywords": ["cessy", "no-code", "event-sourcing"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Cessy Builder",
+    "shortDescription": "Build Cessy apps with an agent",
+    "longDescription": "A closed loop for business experts: plan in business language, deliver a validated change, review it with fresh eyes, release by risk, and learn from what happened.",
+    "developerName": "Mission42",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/Mission42-ai/cessy-plugins",
+    "defaultPrompt": [
+      "Set up this folder as my Cessy project.",
+      "Plan a change to my Cessy app.",
+      "Review the open change."
+    ]
+  }
+}

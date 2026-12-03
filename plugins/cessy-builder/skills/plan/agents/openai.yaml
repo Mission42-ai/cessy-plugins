@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cessy Plan"
+  short_description: "Turn a business wish into an approved planned change"
+  default_prompt: "Use $plan to turn my idea for the app into a planned change."
+policy:
+  allow_implicit_invocation: true

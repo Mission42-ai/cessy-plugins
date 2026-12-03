@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local client homes used for isolated install tests
+.tmp/
+
+# Local confidentiality denylist (never commit; see scripts/check.py)
+*denylist*.txt
+
+# OS / editor
+.DS_Store
+*.swp

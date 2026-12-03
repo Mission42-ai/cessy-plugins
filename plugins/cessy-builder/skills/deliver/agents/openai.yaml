@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cessy Deliver"
+  short_description: "Build one planned Cessy change until it is live"
+  default_prompt: "Use $deliver to build the next approved planned change in my Cessy app."
+policy:
+  allow_implicit_invocation: true

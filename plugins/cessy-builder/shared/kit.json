@@ -1,0 +1,26 @@
+{
+  "kit_version": 1,
+  "min_supported_kit_version": 1,
+  "rules": [
+    { "id": "BD-DATA", "loosenable": "with-decision" },
+    { "id": "BD-ACCESS", "loosenable": "with-decision" },
+    { "id": "BD-EXTERNAL", "loosenable": "with-decision" },
+    { "id": "BD-MONEY", "loosenable": "with-decision" },
+    { "id": "BD-PUBLIC", "loosenable": "with-decision" },
+    { "id": "BD-BREAKING", "loosenable": "with-decision" },
+    { "id": "BD-GOVERNANCE", "loosenable": "never" },
+    { "id": "SR-WORKSPACE", "loosenable": "never" },
+    { "id": "SR-EVIDENCE", "loosenable": "never" },
+    { "id": "SR-WAYBACK", "loosenable": "never" },
+    { "id": "SR-REVIEW", "loosenable": "with-decision" },
+    { "id": "SR-VERIFY", "loosenable": "with-decision" }
+  ],
+  "routine_topic_skills": ["plan", "deliver", "steward"],
+  "loosening_phrases": [
+    "without asking", "without review", "skip review", "no review",
+    "directly live", "promote directly", "without approval",
+    "no screenshot", "without screenshot", "skip the check", "without checking",
+    "ohne zu fragen", "ohne nachfrage", "ohne review", "ohne prüfung",
+    "direkt live", "ohne freigabe", "ohne screenshot", "ohne test"
+  ]
+}

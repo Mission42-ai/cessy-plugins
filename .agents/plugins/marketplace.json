@@ -1,0 +1,12 @@
+{
+  "name": "cessy-plugins",
+  "interface": { "displayName": "Cessy Plugins" },
+  "plugins": [
+    {
+      "name": "cessy-builder",
+      "source": { "source": "local", "path": "./plugins/cessy-builder" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

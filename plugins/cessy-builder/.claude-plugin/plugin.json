@@ -1,0 +1,11 @@
+{
+  "name": "cessy-builder",
+  "displayName": "Cessy Builder",
+  "version": "0.1.0",
+  "description": "Plan, deliver, review and learn when building Cessy apps with an agent.",
+  "author": { "name": "Mission42", "url": "https://github.com/Mission42-ai" },
+  "homepage": "https://github.com/Mission42-ai/cessy-plugins#readme",
+  "repository": "https://github.com/Mission42-ai/cessy-plugins",
+  "license": "MIT",
+  "keywords": ["cessy", "no-code", "event-sourcing"]
+}

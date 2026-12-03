@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "cessy-plugins",
+  "description": "Agent plugins for building apps on Cessy.",
+  "owner": { "name": "Mission42", "url": "https://github.com/Mission42-ai" },
+  "plugins": [
+    {
+      "name": "cessy-builder",
+      "source": "./plugins/cessy-builder",
+      "description": "Plan, deliver, review and learn when building Cessy apps with an agent.",
+      "category": "productivity",
+      "keywords": ["cessy", "no-code", "event-sourcing"]
+    }
+  ]
+}

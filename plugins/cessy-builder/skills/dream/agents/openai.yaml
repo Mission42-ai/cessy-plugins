@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cessy Dream"
+  short_description: "Learn from recent work and tighten one routine"
+  default_prompt: "Use $dream to review what this Cessy project should learn from recent work."
+policy:
+  allow_implicit_invocation: true
